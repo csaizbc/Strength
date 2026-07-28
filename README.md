@@ -7,6 +7,8 @@
 - Starting Strength：5 个新手变体、1RM/5RM 估算、热身与线性进阶
 - Jeff Seid Bodybuilding：6 周高容量分化、逐组训练容量记录
 
+四份原始工作簿位于 [`reference/`](reference/)，总计约 1.94 MB，也可从网页底部直接下载。
+
 ## 本地预览
 
 这是零依赖静态网页。可以直接打开 `index.html`，或在仓库目录运行：
