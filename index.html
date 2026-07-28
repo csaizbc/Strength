@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101511">
+  <meta name="description" content="把四份力量与增肌训练表变成一个离线可用的训练计划工具。">
+  <title>Strength Lab · 训练计划工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript>这个页面需要 JavaScript 才能计算训练重量。</noscript>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Strength Lab 首页">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><b>STRENGTH</b><small>TRAINING LAB</small></span>
+    </a>
+    <nav aria-label="主要导航">
+      <a class="nav-link active" href="#programs">训练计划</a>
+      <a class="nav-link" href="#tools">计算工具</a>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗主题">◐</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow"><span></span> TRAIN SMARTER · GET STRONGER</p>
+      <h1>把表格变成<br><em>今天就能练</em>的计划</h1>
+      <p class="hero-copy">4 套经典新手与增肌方案，保留原表的负荷算法、进阶逻辑和训练结构。无需登录，数据只存在你的浏览器。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#programs">选择计划 <span>↓</span></a>
+        <a class="button secondary" href="#tools">快速算重量</a>
+      </div>
+      <div class="hero-stats" aria-label="功能概览">
+        <div><strong>4</strong><span>训练系统</span></div>
+        <div><strong>13</strong><span>最长周期 / 周</span></div>
+        <div><strong>100%</strong><span>本地运行</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="programs">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> PROGRAMS</p><h2>选择你的训练路径</h2></div>
+        <p>先选目标，再微调输入。所有训练重量都会自动取整到你实际能装出的重量。</p>
+      </div>
+      <div class="program-grid" id="programGrid"></div>
+    </section>
+
+    <section class="workspace-shell" id="workspace" hidden>
+      <div class="workspace-head">
+        <button class="text-button" type="button" id="backButton">← 返回全部计划</button>
+        <div class="workspace-title"><span class="program-index" id="workspaceIndex">01</span><div><p id="workspaceKicker">PROGRAM</p><h2 id="workspaceName">计划名称</h2></div></div>
+        <div class="workspace-actions">
+          <button class="button secondary compact" type="button" id="exportData">备份</button>
+          <label class="button secondary compact file-button">恢复<input type="file" id="importData" accept="application/json"></label>
+          <button class="button secondary compact" type="button" id="resetProgram">重置计划</button>
+          <button class="button primary compact" type="button" id="printProgram">打印 / PDF</button>
+        </div>
+      </div>
+      <div class="workspace-grid">
+        <aside class="control-panel" id="controlPanel"></aside>
+        <div class="plan-panel">
+          <div class="plan-toolbar" id="planToolbar"></div>
+          <div id="planContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> QUICK TOOLS</p><h2>随手算，不用翻表</h2></div>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <span class="tool-number">01</span><h3>估算 1RM</h3><p>沿用 Starting Strength 表里的 Brzycki 公式。</p>
+          <label>完成重量 <div class="input-suffix"><input id="oneRmWeight" type="number" min="0" step="0.5" value="100"><span class="unit-label">kg</span></div></label>
+          <label>完成次数 <input id="oneRmReps" type="number" min="1" max="11" step="1" value="5"></label>
+          <div class="result-line"><span>估算 1RM</span><strong id="oneRmResult">—</strong></div>
+        </article>
+        <article class="tool-card">
+          <span class="tool-number">02</span><h3>RPE 负荷换算</h3><p>使用 TSA 表内完整的 reps × RPE 百分比表。</p>
+          <label>估算 1RM <div class="input-suffix"><input id="rpeMax" type="number" min="0" step="0.5" value="150"><span class="unit-label">kg</span></div></label>
+          <div class="two-inputs"><label>次数 <select id="rpeReps"></select></label><label>目标 RPE <select id="rpeValue"></select></label></div>
+          <div class="result-line"><span>建议重量</span><strong id="rpeResult">—</strong></div>
+        </article>
+        <article class="tool-card">
+          <span class="tool-number">03</span><h3>杠铃装片</h3><p>快速把目标总重拆成每侧杠铃片。</p>
+          <label>目标总重 <div class="input-suffix"><input id="plateTarget" type="number" min="0" step="0.5" value="100"><span class="unit-label">kg</span></div></label>
+          <label>杠铃重量 <select id="barWeight"><option value="20">20 kg</option><option value="15">15 kg</option><option value="10">10 kg</option></select></label>
+          <div class="plates" id="plateResult"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>STRENGTH LAB</span><p>基于仓库中的 4 份训练表重构 · 非医疗建议 · 训练时以动作质量与安全为先</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
